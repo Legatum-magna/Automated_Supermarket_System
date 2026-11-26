@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Checkout — Automated Supermarket</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+  <div>
+    <h1>POS Checkout</h1>
+    <small id="currentUserBadge"></small>
+  </div>
+  <nav class="nav-links">
+    <a href="/dashboard.html" id="adminDashLink">Dashboard</a>
+    <a href="/inventory.html" id="adminInvLink">Inventory</a>
+    <button type="button" id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+    <section class="panel">
+      <h2>Scan / Type SKU or Select Item</h2>
+      <div class="pos-lookup">
+        <form id="skuForm" class="inline-form">
+          <input
+            type="text"
+            id="skuInput"
+            placeholder="Type barcode/SKU (e.g., 1001) and press Enter"
+            autocomplete="off"
+          />
+          <button type="submit">Add by SKU</button>
+        </form>
+
+        <div class="inline-form">
+          <select id="productSelect">
+            <option value="">-- Or choose a product --</option>
+          </select>
+          <button type="button" id="addSelectedBtn">Add Selected</button>
+        </div>
+      </div>
+      <p id="posFeedback" class="feedback"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Current Cart</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Item</th>
+              <th>Unit Price</th>
+              <th>Available</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="cartBody">
+            <tr><td colspan="7">Cart is empty.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="checkout-bar">
+        <div class="payment-controls">
+          <label>
+            Payment Method
+            <select id="paymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Transfer">Transfer</option>
+            </select>
+          </label>
+          <label id="cashTenderedGroup">
+            Cash Received
+            <input type="number" id="amountPaid" step="0.01" min="0" placeholder="0.00" />
+          </label>
+          <div class="change-readout">
+            Change: <strong><span id="changeDue">0.00</span></strong>
+          </div>
+        </div>
+
+        <div class="total-box">
+          <div>Total: <strong><span id="cartTotal">0.00</span></strong></div>
+          <button type="button" id="completeSaleBtn">Complete Sale</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Printable Receipt Modal -->
+  <div id="receiptModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-content">
+      <h2 id="receiptTitle">Sale Receipt</h2>
+      <div id="receiptBody"></div>
+      <div class="modal-actions">
+        <button type="button" id="printReceiptBtn">Print Receipt</button>
+        <button type="button" id="closeReceiptBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/pos.js"></script>
+
+</body>
+</html>

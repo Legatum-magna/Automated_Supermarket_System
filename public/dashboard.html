@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Automated Supermarket</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+   <header class="top-bar">
+  <div>
+    <h1>Admin Dashboard &amp; Reports</h1>
+    <small id="currentUserBadge"></small>
+  </div>
+  <nav class="nav-links">
+    <a href="/pos.html">POS Checkout</a>
+    <a href="/inventory.html">Inventory</a>
+    <button type="button" id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Today's Revenue</span>
+        <strong id="todayRevenue">0.00</strong>
+      </div>
+      <div class="stat-card">
+        <span>Today's Sales</span>
+        <strong id="todayTransactions">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Items Sold Today</span>
+        <strong id="todayItemsSold">0</strong>
+      </div>
+      <div class="stat-card alert-card">
+        <span>Low-Stock Alerts</span>
+        <strong id="lowStockCount">0</strong>
+      </div>
+    </section>
+
+    <p id="dashFeedback" class="feedback"></p>
+
+    <section class="panel alert-panel">
+      <div class="panel-header">
+        <h2>Low-Stock Alerts (Stock &le; Reorder Level)</h2>
+        <a href="/inventory.html">Go to Inventory to Restock</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Stock Qty</th>
+              <th>Reorder Level</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="lowStockBody">
+            <tr><td colspan="6">Loading low-stock alerts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Top-Selling Products</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Product</th>
+              <th>Units Sold</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody id="topProductsBody">
+            <tr><td colspan="4">Loading top products...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Sales</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sale ID</th>
+              <th>Cashier</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="recentSalesBody">
+            <tr><td colspan="5">Loading recent sales...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/auth.js"></script>
+   <script src="js/dashboard.js"></script>
+</body>
+</html>

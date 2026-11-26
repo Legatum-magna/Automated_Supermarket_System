@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Automated Supermarket</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Automated Supermarket System</h1>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form id="loginForm" class="login-form">
+      <label>
+        Username
+        <input type="text" id="username" placeholder="Enter Username" required />
+      </label>
+      <label>
+        Password
+        <input type="password" id="password" placeholder="Enter password" required />
+      </label>
+      <button type="submit" id="loginBtn">Log In</button>
+    </form>
+
+    <p id="loginFeedback" class="feedback"></p>
+
+    <!-- <div class="demo-hint">
+      <strong>Demo Accounts (from schema.sql):</strong><br />
+      Admin: <code>admin</code> / <code>admin123</code><br />
+      Cashier: <code>cashier1</code> / <code>cashier123</code>
+    </div> -->
+
+    <p class="footer-link"><a href="/health.html">Step 1 DB Connection Check</a></p>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

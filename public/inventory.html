@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Management — Automated Supermarket</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+   <header class="top-bar">
+  <div>
+    <h1>Admin Inventory Management</h1>
+    <small id="currentUserBadge"></small>
+  </div>
+  <nav class="nav-links">
+    <a href="/dashboard.html">Dashboard</a>
+    <a href="/pos.html">POS Checkout</a>
+    <button type="button" id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+    <section class="panel">
+      <h2 id="formTitle">Add New Product</h2>
+      <form id="productForm" class="form-grid">
+        <input type="hidden" id="productId" />
+        <label>
+          Barcode / SKU
+          <input type="text" id="barcode" placeholder="e.g., 1011" required />
+        </label>
+        <label>
+          Product Name
+          <input type="text" id="name" placeholder="e.g., Orange Juice 1L" required />
+        </label>
+        <label>
+          Price
+          <input type="number" id="price" step="0.01" min="0" placeholder="3.20" required />
+        </label>
+        <label>
+          Stock Qty
+          <input type="number" id="stock_qty" min="0" placeholder="15" required />
+        </label>
+        <label>
+          Reorder Level
+          <input type="number" id="reorder_level" min="0" placeholder="5" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="saveBtn">Save Product</button>
+          <button type="button" id="cancelEditBtn" class="secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+      <p id="feedback" class="feedback"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Products in Stock</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Barcode</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Stock Qty</th>
+              <th>Reorder Level</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr><td colspan="7">Loading products...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+ <script src="js/auth.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>
