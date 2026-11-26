@@ -1,6 +1,7 @@
-const path = require('path');
-const express = require('express');
 require('dotenv').config();
+
+const express = require('express');
+const path = require('path');
 const pool = require('./db');
 const authRouter = require('./routes/auth');
 const productsRouter = require('./routes/products');
